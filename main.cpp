@@ -35,7 +35,8 @@ void functionX() {
         cv_consumer.notify_one();
 
         cout << "Produced: " << c << endl;
-        this_thread::sleep_for(chrono::milliseconds(100)); 
+        lock.unlock(); // never sleep while holding the lock
+        this_thread::sleep_for(chrono::milliseconds(100));
 
     }
 }
